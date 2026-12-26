@@ -1,4 +1,30 @@
-# GitHub Repository Bootstrap
+# WorkforceGrowthForge
+
+**Status: candidate — product readiness is deferred.**
+
+WorkforceGrowthForge is a proposed longitudinal performance-evidence and employee-growth workspace. It captures manager-written or spoken observations after meaningful work events, separates observable behavior from judgment, maps evidence to competencies, and supports grounded review feedback and development conversations.
+
+This repository is a prepared engineering foundation only. It does not collect workplace observations, assess employee performance, generate reviews, or recommend employment actions. No employer cohort, employee notice/consent process, competency framework, or validated pilot is connected.
+
+## Product readiness boundary
+
+Product implementation remains deferred until the project has:
+- A named accountable owner and a defined manager/employee pilot cohort.
+- Explicit employee notice and consent/lawful-purpose model for written or spoken observations.
+- Employee access, correction, challenge, appeal, visibility, and retention/deletion rights.
+- Clear separation of observable behavior, source evidence, self-report, inference, and manager judgment.
+- Competency ownership, versioning, role context, and transparent evidence mapping/weighting.
+- Privacy and confidentiality for manager notes, feedback, voice, and sensitive workplace events; no cross-tenant pooling without lawful basis.
+- Fairness/bias analysis, contestability, missing-evidence semantics, and safeguards against selective or retaliatory documentation.
+- Human ownership of performance reviews, development decisions, promotion, compensation, discipline, and termination.
+- A precise boundary against CompetencyLedger (shared taxonomy/evidence primitives), TeamGrowthBeacon (manager/team coaching), and WorkforceInsightMesh (integrated HR/attendance/sales/operational analytics).
+- Permissioned pilot evidence, acceptance metrics, reproducible tests, and security review.
+
+**Naming status:** WorkforceGrowthForge is provisional and not legally or commercially cleared.
+
+Do not use this repository for employee surveillance or automated employment decisions. No performance validity, productivity uplift, fairness certification, or workforce outcome is claimed.
+
+---
 
 [GitHub Repository Bootstrap — repository template for AI agent pending-work recovery](https://mojtaba-arvin.github.io/github-repository-bootstrap/)
 
