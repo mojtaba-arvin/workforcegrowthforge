@@ -431,6 +431,7 @@ class ManifestMigrationPreviewTests(unittest.TestCase):
             (self.root / "tests/fixtures/bootstrap-manifest-v1.json").read_text(encoding="utf-8")
         )
         legacy["repository"] = self.repository
+        legacy["identity"]["trusted_actor_ids"] = self.policy["trusted_actor_ids"]
         result = self.run_preview(legacy, self.policy)
         self.assertEqual(result["status"], "READY")
         self.assertEqual(result["from_version"], 1)
@@ -438,6 +439,7 @@ class ManifestMigrationPreviewTests(unittest.TestCase):
         self.assertEqual(result["changed_paths"], ["bootstrap-manifest.json"])
         migrated = json.loads(result["manifest_bytes"])
         self.assertEqual(migrated["repository"], self.repository)
+        self.assertEqual(migrated["identity"]["trusted_actor_ids"], self.policy["trusted_actor_ids"])
         self.assertEqual(migrated["default_branch"], "trunk")
         self.assertEqual(migrated["verification"]["state"], "NOT_VERIFIED")
         self.assertEqual(migrated["verification"]["evidence"], {})
