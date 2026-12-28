@@ -1,131 +1,112 @@
-# Project Positioning and Repository Metadata
+# WorkforceGrowthForge — Candidate Product Positioning
 
-This document records the evidence-based product description and public discovery metadata for GitHub Repository Bootstrap. It is intended to keep the README, GitHub repository About section, talks, and release descriptions consistent.
+**Disposition: DEFER.** The repository is authorized as a prepared engineering destination only. The product concept is not approved for implementation, employee-data processing, workplace observation capture, or employment decision support.
 
-## One-sentence description
+## Canonical description
 
-GitHub Repository Bootstrap is a GitHub-native foundation for creating and adopting repositories, safely evolving shared engineering standards, and coordinating recoverable agent work through repository-owned state and a single canonical workflow writer.
+WorkforceGrowthForge is a proposed, permissioned workspace for recording manager-authored observations after meaningful work events, distinguishing observable behavior from interpretation, relating evidence to versioned competencies, and supporting employee development conversations and more grounded review discussions.
 
-## The problem
+This is a candidate product definition, not a description of working software. No observation-capture workflow, voice-processing capability, competency framework, review engine, employee cohort, or production integration is implemented or verified.
 
-A repository template is effective at project creation, but it does not by itself solve the ongoing maintenance of shared engineering practices.
+## Problem hypothesis
 
-Teams and individual maintainers commonly face three related problems:
+Feedback about work can be delayed, detached from the event it describes, or mixed with broad judgments about a person's performance. A carefully governed evidence record could help managers and employees discuss specific work events, understand the source and limits of an observation, and connect development conversations to transparent competency expectations.
 
-1. Repeating the same baseline setup across repositories creates maintenance drift.
-2. Blindly synchronizing template files can overwrite destination-specific work or governance.
-3. Moving all lifecycle decisions into a central service can create operational coupling and a new control-plane dependency.
-4. Agent work is fragile across crashes, lost context, and concurrent runs; external managers and state stores solve this by taking repository ownership away from the destination.
+This hypothesis has not been validated with an employer, manager/employee cohort, user research, pilot, or measured outcome. No productivity improvement, review-quality improvement, fairness outcome, or employee benefit is claimed.
 
-Bootstrap addresses shared-baseline maintenance and agent-work recovery while preserving destination ownership and autonomy.
+## Intended users and candidate workflow
 
-## What the project provides
+Potential participants may include:
+- managers who record a specific work-related observation;
+- employees who can see and contextualize records about their work;
+- a designated organizational owner responsible for the purpose, policy, permissions, retention, and dispute process.
 
-### Initialize new repositories
+These are candidate roles, not confirmed users or customers.
 
-A new repository can be created from the GitHub template and then initialized through a destination-owned workflow. Initialization is proposed as a pull request and requires destination-side review. GitHub template creation does not copy repository settings, secrets, permissions, or Actions configuration; those remain explicit destination setup and verification tasks.
+A future, approved workflow might:
+1. record a specific work event and its context;
+2. distinguish the observable behavior and source evidence from self-report, inference, and manager judgment;
+3. map the observation to a competency and the exact taxonomy/rubric version used;
+4. expose the record and its provenance to the affected employee under a defined visibility policy;
+5. allow the employee to add context, request correction, challenge an interpretation, or appeal;
+6. support a human-led development conversation and, where appropriate, a review discussion.
 
-### Adopt existing repositories
+No step in this hypothetical workflow is currently available in the repository. No continuous, ambient, or background monitoring is in scope. Audio capture or transcription must not be introduced unless a specific use case passes the notice, lawful-purpose, privacy, security, and employee-rights gates first.
 
-An existing project does not need to be recreated. Adoption observes a bounded set of relevant paths at an exact destination commit, produces a read-only plan, classifies ownership, and proposes compatible Bootstrap capabilities and a destination manifest through a reviewable pull request. Project-specific files are preserved; ambiguous collisions fail closed.
+## Evidence model principles
 
-### Update shared capabilities
+Any future design must keep these concepts separate:
 
-Adopters can select an immutable Bootstrap source commit. The updater compares only explicitly `bootstrap-managed` paths, uses recorded content digests to detect local drift, and creates a destination pull request for eligible changes. It does not silently synchronize every repository, delete removed files, overwrite local edits, write directly to the default branch, or merge/enable Auto-merge as part of Apply. After exact PR read-back, the invoking agent may enable Auto-merge separately when all destination-required gates remain enforced.
+- **Observable behavior:** a specific action or event described without converting it into a trait or global rating.
+- **Source evidence:** the artifact, context, date, or other traceable material supporting the observation.
+- **Self-report:** the employee's own account or context.
+- **Inference:** an interpretation derived from evidence, with its author and limitations visible.
+- **Manager judgment:** a human assessment attributed to its author, role, context, and applicable rubric.
 
-## Core engineering ideas
+A record must retain provenance, relevant time, competency/taxonomy version, visibility, and correction/supersession history. Evidence volume, recency, or manager confidence must not silently become a universal performance score. Missing or insufficient evidence is unknown; it is not proof of poor performance.
 
-- **Ownership-aware updates:** `bootstrap-managed`, `repository-owned`, `owner-managed`, and `externally-managed` paths have distinct authority boundaries.
-- **Immutable provenance:** source revisions and destination base commits are pinned so a plan has a reproducible input state.
-- **Digest-based drift detection:** existing content is compared with recorded and expected digests; unexpected local changes become conflicts.
-- **Preview/apply separation:** planning is read-only; apply is bound to the exact destination base, plan digest, and idempotency key.
-- **Concurrency and retry safety:** stale destination state is rejected; retries reuse only matching work rather than overwriting divergent branches.
-- **Pull-request governance:** destination CI and maintainers retain final acceptance and merge authority.
-- **Read-back verification:** the resulting PR head, changed paths, file modes, and content digests are checked before completion is claimed.
-- **Decoupled components:** Bootstrap owns its public baseline and update contract; Gateway can provide authorized orchestration; the destination owns its application, settings, credentials, and final decisions.
-- **Repository-native recovery:** one dedicated open Issue stores the compact Pending Work index; one destination-owned event workflow is its canonical writer; agents read and resume rather than publish state.
-- **Serialized writer and atomic claims:** GitHub Actions concurrency control serializes snapshot publication; deterministic Issue refs use GitHub's atomic create-ref operation to converge concurrent claims.
-- **Rebuild, do not replay:** each refresh reconstructs the snapshot from current GitHub Issues, PRs, and branches. Partial coverage is explicit and never interpreted as proof of absence.
-- **Fail-closed relationships:** ambiguous or unknown links between Issues, branches, and PRs require inspection; stale/orphaned work is not automatically deleted or overwritten.
+## Employee rights, privacy, and fairness
 
-## Intended audience
+Before any real workplace data is processed, the project must have an approved and documented model for:
 
-- Senior and Staff engineers maintaining multiple repositories.
-- Tech leads responsible for consistent engineering practices across projects.
-- Platform and developer-experience engineers building lightweight, GitHub-native paved roads.
-- Teams introducing repository-aware AI coding agents and reusable Agent Skills under explicit governance.
+1. **Notice and purpose:** employees understand what is recorded, why, by whom, who can access it, and how it may be used. The applicable lawful-purpose basis must be assessed for each context; consent must not be assumed to be appropriate or sufficient.
+2. **Access and visibility:** employees can access records about them, understand the audience and access history, and see the evidence and interpretation separately.
+3. **Correction and contestability:** employees can add context, request correction, challenge an inaccurate record, and appeal an assessment through a defined human-owned process.
+4. **Minimization and retention:** collect only necessary information, define retention and deletion periods, and support correction, export, and deletion where required by the approved policy.
+5. **Confidentiality and isolation:** protect manager notes, feedback, voice, and sensitive workplace events with purpose-bound authorization and tenant isolation. Cross-tenant pooling is not part of the candidate scope.
+6. **Fairness and anti-retaliation:** examine opportunity and evidence-coverage differences, selective documentation, bias, and retaliatory use. A lack of recorded evidence must not be interpreted as a lack of competence.
+7. **Human accountability:** managers and authorized organizational decision-makers remain responsible for review, development, promotion, compensation, discipline, and termination decisions.
 
-The project is especially relevant when maintainers want reusable standards but cannot accept destructive template synchronization or mandatory centralized runtime infrastructure.
+No legal compliance, privacy architecture, lawful basis, fairness certification, security review, or employee-rights process is currently established. This document is a set of design gates, not legal advice or a compliance claim.
 
-## Relationship to current engineering trends
+## Explicit product boundaries
 
-Bootstrap has meaningful overlap with several established areas, but should not be described as a complete product in each category:
+WorkforceGrowthForge is not:
+- an employee surveillance, productivity-monitoring, or continuous activity-tracking system;
+- an always-on microphone, background recorder, or covert observation tool;
+- an automated performance-scoring, employee-ranking, or candidate-ranking engine;
+- a recommender or decision-maker for hiring, promotion, compensation, discipline, or termination;
+- a replacement for HRIS, payroll, recruiting, learning-management, or formal case-management systems;
+- a cross-organization repository of employee or candidate personal data.
 
-| Area | Relationship | Accurate claim |
-|---|---|---|
-| Platform Engineering | Provides reusable repository capabilities and a lightweight paved-road foundation. | A GitHub-native building block for platform engineering, not a complete Internal Developer Platform. |
-| Golden Paths | Packages repeatable repository conventions, workflows, and engineering guidance. | Supports reusable, adaptable engineering paths without forcing every repository to be identical. |
-| Developer Experience | Reduces repeated setup and makes shared practices discoverable and maintainable. | Improves repository onboarding and baseline maintenance. |
-| GitOps / change governance | Uses versioned inputs, declarative ownership metadata, reviewable pull requests, and verification. | Applies Git-based change-control ideas to shared repository files; it is not a general infrastructure reconciler. |
-| Agentic / AI-assisted engineering | Publishes discoverable Agent Skills and repository guidance with explicit triggers and authority boundaries, plus a repository-local recovery index for in-progress work. | Makes repository workflows more agent-operable and recoverable; it is not an autonomous agent runtime or general-purpose multi-agent scheduler. |
+Human judgment and the consuming organization's approved process remain authoritative. The product must not automate or recommend consequential employment decisions.
 
-Use these connections to explain the engineering context, not as unsupported claims of category leadership or market adoption.
+### Portfolio non-overlap
 
-## What Bootstrap is not
+- **CompetencyLedger:** intended to own reusable, versioned role/skill taxonomy and shared evidence contracts. WorkforceGrowthForge would be a candidate workspace consuming approved competency contracts, not a duplicate taxonomy/evidence platform.
+- **TeamGrowthBeacon:** intended to focus on manager/team coaching and growth practices. WorkforceGrowthForge's candidate boundary is the governed, event-specific evidence record and employee review/development conversation, not team coaching.
+- **WorkforceInsightMesh:** intended to focus on integrated HR, attendance, sales, and operational analytics. WorkforceGrowthForge is not a workforce-wide analytics or cross-source monitoring platform.
 
-- Not a repository fleet manager, inventory dashboard, or continuous drift-monitoring service.
-- Not an external control plane, hosted state server, external queue, or central database for Pending Work. The writer queue is GitHub Actions concurrency; the state record is a GitHub Issue in the destination repository.
-- Not a transactional event ledger or strongly consistent task database; the recovery index is eventually consistent and explicitly records incomplete coverage.
-- Not a general-purpose repository lifecycle manager.
-- Not a mechanism for forcing every adopter to the same version or automatically rolling out changes.
-- Not a replacement for destination CI, branch protection, code review, or maintainer judgment.
-- Not a complete Internal Developer Platform or autonomous AI-agent runtime.
+These are portfolio boundaries, not claims that the named projects are implemented, integrated, or available as dependencies. Any future integration requires verified ownership, data permissions, contracts, security review, and explicit acceptance.
 
-## Recommended GitHub About metadata
+## Product status and readiness gates
 
-### Description
+**Current stage: DEFER / definition only.** Repository initialization and Bootstrap engineering scaffolding do not authorize product implementation.
 
-Use this concise description in the repository About field:
+Implementation may be reconsidered only after all of the following are evidenced:
+- a named accountable product/data owner and a bounded manager/employee pilot cohort;
+- an approved employee-notice and lawful-purpose model for written or spoken observations;
+- employee access, visibility, correction, challenge, appeal, retention, and deletion rights;
+- a documented evidence model that separates behavior, source, self-report, inference, and judgment;
+- a named competency owner, versioned framework, role context, and transparent mapping/rubric rules;
+- privacy, confidentiality, tenant isolation, access control, data minimization, and retention design;
+- fairness/bias analysis, missing-evidence semantics, and safeguards against selective or retaliatory documentation;
+- an explicit human decision boundary for all employment outcomes;
+- evidence that the concept does not duplicate or silently depend on adjacent portfolio projects;
+- permissioned pilot evidence, measurable acceptance criteria, reproducible tests, and an independent security/privacy review appropriate to the eventual scope.
 
-> GitHub-native repository standards and agent work recovery: one repo-local state Issue, one canonical workflow writer, no external state plane.
+Until then, do not add employee-data schemas, observation ingestion, voice/transcription, performance scoring, review automation, employment recommendations, or production integrations. Synthetic examples may be used only for contract exploration and must be clearly labelled as synthetic.
 
-### Website
+## Naming and public messaging
 
-Do not set a separate Website URL until the project has a dedicated documentation site or maintained demo. The README and architecture documents already provide the canonical project entry points; linking the repository back to itself adds little value.
+**WorkforceGrowthForge is provisional.** It has not been legally, commercially, or trademark-cleared. Do not present it as a launched product or update public marketing claims until the name and readiness gates are reviewed.
 
-### Topics
+**Short candidate description:** A proposed, human-led workspace for contextual work observations, transparent competency evidence, and employee development conversations. Product implementation is deferred.
 
-Recommended initial topics, ordered by relevance:
+**Expanded candidate description:** WorkforceGrowthForge explores a governed way to capture specific work observations, preserve the difference between evidence and judgment, connect records to versioned competency expectations, and support employee access, correction, and development conversations. It is at definition stage; no employee data is processed and no employment decisions are automated.
 
-- `github-template`
-- `repository-template`
-- `platform-engineering`
-- `developer-experience`
-- `repository-governance`
-- `engineering-standards`
-- `github-actions`
-- `automation`
-- `agent-skills`
-- `ai-agents`
-- `agent-coordination`
-- `agent-recovery`
+## Repository and implementation boundary
 
-Keep the topic set focused. Revisit it when the public feature set changes; do not add unrelated popular topics merely to chase search traffic.
+The repository currently contains a README-level candidate description, readiness gates, a generic execution-specification scaffold, and inherited GitHub Repository Bootstrap engineering policies, workflows, scripts, schemas, tests, and Agent Skills. The inherited files are repository-maintenance scaffolding; they are not WorkforceGrowthForge product architecture or functionality.
 
-## Public messaging
-
-### Short
-
-Repository-native engineering standards and recoverable agent work—without an external control plane.
-
-### Medium
-
-Create and adopt repositories, evolve shared engineering standards safely, and recover agent work from repository-owned state with one canonical writer, serialized refreshes, atomic claims, and fail-closed relationship checks.
-
-### Technical differentiator
-
-Unlike a file-copy template or external agent manager, Bootstrap preserves destination ownership. Its Pending Work index lives in one GitHub Issue, is rebuilt by one destination-owned workflow, and is read—not written—by agents. Serialized refreshes and atomic Git ref claims coordinate concurrent work; ambiguous or incomplete evidence fails closed. The snapshot is eventually consistent, not a transactional event log. The complete writer, refresh, claim, and recovery contract is documented in [Pending Work Recovery and Auto-merge Lifecycle](architecture/pending-work-recovery.md). Separately, versioned template updates use explicit ownership, immutable provenance, drift detection, preview/apply binding, and reviewed pull requests.
-
-## Evidence required for stronger claims
-
-Before claiming broad adoption, measurable productivity gains, production-grade compatibility across all agent hosts, or complete end-to-end Gateway operation, publish corresponding evidence. Tests establish deterministic behavior for covered cases; live adopter evidence requires authorized destination runs, reviewed pull requests, exact-head verification, and destination read-back.
+The execution specification intentionally retains OPEN fields. Do not fill them with guessed owners, cohort details, legal conclusions, technologies, architectures, metrics, or delivery dates. Record only decisions backed by evidence and authorized by the accountable owner.
