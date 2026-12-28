@@ -17,8 +17,18 @@ spec.loader.exec_module(initializer)
 class InitializerCoreTests(unittest.TestCase):
     def fixture(self, root: Path) -> None:
         (root / ".github").mkdir()
-        shutil.copy2(ROOT / ".github/agent-policy.json", root / ".github/agent-policy.json")
-        shutil.copy2(ROOT / "bootstrap-manifest.json", root / "bootstrap-manifest.json")
+        policy_path = root / ".github/agent-policy.json"
+        shutil.copy2(ROOT / ".github/agent-policy.json", policy_path)
+        policy = json.loads(policy_path.read_text(encoding="utf-8"))
+        policy["trusted_actor_ids"] = []
+        policy_path.write_text(json.dumps(policy), encoding="utf-8")
+
+        manifest_path = root / "bootstrap-manifest.json"
+        shutil.copy2(ROOT / "bootstrap-manifest.json", manifest_path)
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest["identity"]["trusted_actor_ids"] = []
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
         template = ROOT / initializer.EXECUTION_SPEC_TEMPLATE
         destination = root / initializer.EXECUTION_SPEC_TEMPLATE
         destination.parent.mkdir(parents=True)
